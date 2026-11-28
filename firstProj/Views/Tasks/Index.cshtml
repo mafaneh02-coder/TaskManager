@@ -1,0 +1,38 @@
+﻿@model List<firstProj.Models.TaskItem>
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<h1>Tasks</h1>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add Task</a>
+
+<table class="table">
+    <thead>
+    <th></th>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Completed</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Title</td>
+                <td>@t.Description</td>
+                <td>@t.DueDate?.ToString("yyyy-MM-dd")</td>
+                <td>@(t.IsCompleted ? "Yes" : "No")</td>
+            </tr>
+        <td>
+            <a asp-action="Edit" asp-route-id="@t.Id" class="btn btn-sm btn-warning">Edit</a>
+            <form asp-action="Delete" asp-route-id="@t.Id" method="post" class="d-inline"
+                  onsubmit="return confirm('Delete this task?');">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+        </td>
+        }
+    </tbody>
+</table>
